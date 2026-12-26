@@ -2137,18 +2137,15 @@ function deleteDex(dexId) {
             React.createElement("div", { className: "muted" }, "Search across tasks, hours, notes, and references."),
             React.createElement("input", { className: "input", value: search, onChange: e => setSearch(e.target.value), placeholder: "Search your knowledge..." }),
             React.createElement("button", { className: "btn2", style: { marginTop: 10 }, onClick: () => { setFilter("All"); setScreen("timeline"); } }, "Search Timeline")),
-state.dexes.length === 0 && React.createElement("div", { className: "card" },
-    React.createElement("b", null, "No Indexes yet."),
-    React.createElement("div", { className: "smallNote" }, "Create your first Index to begin.")
-),
-
-
-state.dexes.map(d => {
+        state.dexes.length === 0 && React.createElement("div", { className: "card" },
+            React.createElement("b", null, "No Indexes yet."),
+            React.createElement("div", { className: "smallNote" }, "Create your first Index to begin.")),
+        ...state.dexes.map(d => {
             const lvl = levelFromXP(d.xp);
             const pct = progressPercent(d.xp);
             const nextInfo = xpToNextLevelInfo(d.xp);
             const recent = isRecent(d.id); // uses tick implicitly via rerender
-            return (React.createElement("div", { key: d.id, className: `card ${recent ? "recentGlow" : ""}`, onClick: () => { } },
+            return React.createElement("div", { key: d.id, className: `card ${recent ? "recentGlow" : ""}`, onClick: () => { } },
                 React.createElement("div", { className: `banner ${d.type.toLowerCase()}` },
                     React.createElement("h2", null, d.name),
                     React.createElement("div", { className: "muted" },
@@ -2173,8 +2170,9 @@ state.dexes.map(d => {
                             setScreen("journal");
                         } }, "Note"),
                     React.createElement("button", { className: "btn2", onClick: () => openEditDex(d) }, "Edit Index"),
-                    React.createElement("button", { className: "btn2", onClick: () => { setFilter("All"); setScreen("timeline"); } }, "Timeline"))));
-        })));
+                    React.createElement("button", { className: "btn2", onClick: () => { setFilter("All"); setScreen("timeline"); } }, "Timeline")));
+        })
+    ));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App, null));
 
